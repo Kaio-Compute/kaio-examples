@@ -1,0 +1,55 @@
+===============================================================================================================================================================================
+Layer (type (var_name))                                                     Input Shape               Output Shape              Param #                   Trainable
+===============================================================================================================================================================================
+Chronos2Model (Chronos2Model)                                               --                        --                        --                        True
+├─InstanceNorm (instance_norm)                                              [32, 336]                 [32, 336]                 --                        --
+├─Patch (patch)                                                             [32, 336]                 [32, 21, 16]              --                        --
+├─Patch (patch)                                                             [32, 336]                 [32, 21, 16]              --                        --
+├─ResidualBlock (input_patch_embedding)                                     [32, 21, 48]              [32, 21, 768]             --                        True
+│    └─Linear (hidden_layer)                                                [32, 21, 48]              [32, 21, 3072]            150,528                   True
+│    └─ReLU (act)                                                           [32, 21, 3072]            [32, 21, 3072]            --                        --
+│    └─Linear (output_layer)                                                [32, 21, 3072]            [32, 21, 768]             2,360,064                 True
+│    └─Dropout (dropout)                                                    [32, 21, 768]             [32, 21, 768]             --                        --
+│    └─Linear (residual_layer)                                              [32, 21, 48]              [32, 21, 768]             37,632                    True
+├─Embedding (shared)                                                        [32, 1]                   [32, 1, 768]              1,536                     True
+├─InstanceNorm (instance_norm)                                              [32, 24]                  [32, 24]                  --                        --
+├─ResidualBlock (input_patch_embedding)                                     [32, 2, 48]               [32, 2, 768]              (recursive)               True
+│    └─Linear (hidden_layer)                                                [32, 2, 48]               [32, 2, 3072]             (recursive)               True
+│    └─ReLU (act)                                                           [32, 2, 3072]             [32, 2, 3072]             --                        --
+│    └─Linear (output_layer)                                                [32, 2, 3072]             [32, 2, 768]              (recursive)               True
+│    └─Dropout (dropout)                                                    [32, 2, 768]              [32, 2, 768]              --                        --
+│    └─Linear (residual_layer)                                              [32, 2, 48]               [32, 2, 768]              (recursive)               True
+├─Chronos2Encoder (encoder)                                                 --                        --                        --                        True
+│    └─Dropout (dropout)                                                    [32, 24, 768]             [32, 24, 768]             --                        --
+│    └─ModuleList (block)                                                   --                        --                        --                        True
+│    │    └─Chronos2EncoderBlock (0)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (1)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (2)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (3)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (4)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (5)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (6)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (7)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (8)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (9)                                        [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (10)                                       [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    │    └─Chronos2EncoderBlock (11)                                       [32, 24, 768]             [32, 24, 768]             9,439,488                 True
+│    └─Chronos2LayerNorm (final_layer_norm)                                 [32, 24, 768]             [32, 24, 768]             768                       True
+│    └─Dropout (dropout)                                                    [32, 24, 768]             [32, 24, 768]             --                        --
+├─ResidualBlock (output_patch_embedding)                                    [32, 2, 768]              [32, 2, 336]              --                        True
+│    └─Linear (hidden_layer)                                                [32, 2, 768]              [32, 2, 3072]             2,362,368                 True
+│    └─ReLU (act)                                                           [32, 2, 3072]             [32, 2, 3072]             --                        --
+│    └─Linear (output_layer)                                                [32, 2, 3072]             [32, 2, 336]              1,032,528                 True
+│    └─Dropout (dropout)                                                    [32, 2, 336]              [32, 2, 336]              --                        --
+│    └─Linear (residual_layer)                                              [32, 2, 768]              [32, 2, 336]              258,384                   True
+===============================================================================================================================================================================
+Total params: 119,477,664
+Trainable params: 119,477,664
+Non-trainable params: 0
+Total mult-adds (Units.GIGABYTES): 3.68
+===============================================================================================================================================================================
+Input size (MB): 0.05
+Forward/backward pass size (MB): 939.93
+Params size (MB): 477.91
+Estimated Total Size (MB): 1417.89
+===============================================================================================================================================================================

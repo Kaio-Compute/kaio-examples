@@ -1,0 +1,19 @@
+# Only the code a job runs is uploaded: train.py, prepare.py, score.py and requirements.txt
+*.md
+*.ipynb
+LICENSE
+.gitignore
+.kaioignore
+.venv/
+data/
+results/
+models/
+summaries/
+demo/
+summary.py
+figures.py
+figures/
+baselines.py
+requirements-local.txt
+runs/
+jobs/

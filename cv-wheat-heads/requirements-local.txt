@@ -1,0 +1,17 @@
+# Everything the scripts, summary.py and the notebook import, at the versions that ran (Python 3.11)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+rfdetr[train]==1.13.2
+supervision==0.33.4
+huggingface_hub==2.7.0
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+pillow==13.0.0
+torchinfo==1.8.0
+kaio==0.6.3
+matplotlib==3.11.2
+ipykernel==7.4.0
+nbconvert==7.18.0
+nbformat==5.11.1

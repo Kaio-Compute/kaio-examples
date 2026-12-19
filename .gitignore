@@ -1,0 +1,14 @@
+data/
+results/
+models/
+runs/
+jobs/
+logs/
+datasets/
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.env
+*.env
+*.part
+*.log

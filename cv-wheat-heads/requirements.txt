@@ -1,0 +1,8 @@
+# Installed on top of Kaio's runtime (PyTorch 2.14, torchvision, Python 3.12)
+rfdetr[train]==1.13.2
+supervision==0.33.4
+huggingface_hub==2.7.0
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+pillow==13.0.0

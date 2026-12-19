@@ -1,0 +1,16 @@
+# Everything prepare.py, score.py and the notebook import, at the versions that ran (Python 3.11); training needs a GPU job
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.27.0
+tiktoken==0.14.0
+xgrammar==0.2.9
+huggingface_hub==2.7.0
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+tqdm==4.70.1
+kaio==0.6.3
+matplotlib==3.11.2
+ipykernel==7.4.0
+nbconvert==7.18.0
+nbformat==5.11.1

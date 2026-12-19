@@ -1,0 +1,60 @@
+======================================================================================================================================================
+Layer (type (var_name))                            Input Shape               Output Shape              Param #                   Trainable
+======================================================================================================================================================
+GroupForecaster (GroupForecaster)                  [2, 49, 336, 8]           [2, 49, 24]               4,096                     True
+├─Linear (day)                                     [2, 49, 14, 192]          [2, 49, 14, 64]           12,352                    True
+├─Linear (ahead)                                   [2, 49, 1, 168]           [2, 49, 1, 64]            10,816                    True
+├─ModuleList (over_days)                           --                        --                        (recursive)               True
+│    └─TransformerEncoderLayer (0)                 [98, 15, 64]              [98, 15, 64]              --                        True
+│    │    └─LayerNorm (norm1)                      [98, 15, 64]              [98, 15, 64]              128                       True
+│    │    └─MultiheadAttention (self_attn)         [98, 15, 64]              [98, 15, 64]              16,640                    True
+│    │    └─Dropout (dropout1)                     [98, 15, 64]              [98, 15, 64]              --                        --
+│    │    └─LayerNorm (norm2)                      [98, 15, 64]              [98, 15, 64]              128                       True
+│    │    └─Linear (linear1)                       [98, 15, 64]              [98, 15, 256]             16,640                    True
+│    │    └─Dropout (dropout)                      [98, 15, 256]             [98, 15, 256]             --                        --
+│    │    └─Linear (linear2)                       [98, 15, 256]             [98, 15, 64]              16,448                    True
+│    │    └─Dropout (dropout2)                     [98, 15, 64]              [98, 15, 64]              --                        --
+├─ModuleList (over_areas)                          --                        --                        (recursive)               True
+│    └─TransformerEncoderLayer (0)                 [30, 49, 64]              [30, 49, 64]              --                        True
+│    │    └─LayerNorm (norm1)                      [30, 49, 64]              [30, 49, 64]              128                       True
+│    │    └─MultiheadAttention (self_attn)         [30, 49, 64]              [30, 49, 64]              16,640                    True
+│    │    └─Dropout (dropout1)                     [30, 49, 64]              [30, 49, 64]              --                        --
+│    │    └─LayerNorm (norm2)                      [30, 49, 64]              [30, 49, 64]              128                       True
+│    │    └─Linear (linear1)                       [30, 49, 64]              [30, 49, 256]             16,640                    True
+│    │    └─Dropout (dropout)                      [30, 49, 256]             [30, 49, 256]             --                        --
+│    │    └─Linear (linear2)                       [30, 49, 256]             [30, 49, 64]              16,448                    True
+│    │    └─Dropout (dropout2)                     [30, 49, 64]              [30, 49, 64]              --                        --
+├─ModuleList (over_days)                           --                        --                        (recursive)               True
+│    └─TransformerEncoderLayer (1)                 [98, 15, 64]              [98, 15, 64]              --                        True
+│    │    └─LayerNorm (norm1)                      [98, 15, 64]              [98, 15, 64]              128                       True
+│    │    └─MultiheadAttention (self_attn)         [98, 15, 64]              [98, 15, 64]              16,640                    True
+│    │    └─Dropout (dropout1)                     [98, 15, 64]              [98, 15, 64]              --                        --
+│    │    └─LayerNorm (norm2)                      [98, 15, 64]              [98, 15, 64]              128                       True
+│    │    └─Linear (linear1)                       [98, 15, 64]              [98, 15, 256]             16,640                    True
+│    │    └─Dropout (dropout)                      [98, 15, 256]             [98, 15, 256]             --                        --
+│    │    └─Linear (linear2)                       [98, 15, 256]             [98, 15, 64]              16,448                    True
+│    │    └─Dropout (dropout2)                     [98, 15, 64]              [98, 15, 64]              --                        --
+├─ModuleList (over_areas)                          --                        --                        (recursive)               True
+│    └─TransformerEncoderLayer (1)                 [30, 49, 64]              [30, 49, 64]              --                        True
+│    │    └─LayerNorm (norm1)                      [30, 49, 64]              [30, 49, 64]              128                       True
+│    │    └─MultiheadAttention (self_attn)         [30, 49, 64]              [30, 49, 64]              16,640                    True
+│    │    └─Dropout (dropout1)                     [30, 49, 64]              [30, 49, 64]              --                        --
+│    │    └─LayerNorm (norm2)                      [30, 49, 64]              [30, 49, 64]              128                       True
+│    │    └─Linear (linear1)                       [30, 49, 64]              [30, 49, 256]             16,640                    True
+│    │    └─Dropout (dropout)                      [30, 49, 256]             [30, 49, 256]             --                        --
+│    │    └─Linear (linear2)                       [30, 49, 256]             [30, 49, 64]              16,448                    True
+│    │    └─Dropout (dropout2)                     [30, 49, 64]              [30, 49, 64]              --                        --
+├─Sequential (out)                                 [2, 49, 64]               [2, 49, 24]               --                        True
+│    └─LayerNorm (0)                               [2, 49, 64]               [2, 49, 64]               128                       True
+│    └─Linear (1)                                  [2, 49, 64]               [2, 49, 24]               1,560                     True
+======================================================================================================================================================
+Total params: 228,888
+Trainable params: 228,888
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 8.59
+======================================================================================================================================================
+Input size (MB): 1.12
+Forward/backward pass size (MB): 21.90
+Params size (MB): 0.63
+Estimated Total Size (MB): 23.65
+======================================================================================================================================================
