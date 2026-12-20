@@ -1,6 +1,6 @@
 # Tool calling: xLAM function calling 60k, split for training
 
-Requests to an assistant, the tools it may call, and the calls that answer each one, split into train, val and test. It is the data of the LLM example in [Kaio Lab](https://github.com/Kaio-Compute/kaio-lab), where Qwen4-35B-A3B learns to call tools with LoRA.
+Requests to an assistant, the tools it may call, and the calls that answer each one, split into train, val and test. It is the data of the LLM example in [Kaio Examples](https://github.com/Kaio-Compute/kaio-examples), where Qwen4-35B-A3B learns to call tools with LoRA.
 
 **Source:** [Salesforce/xlam-function-calling-60k](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k), made with APIGen (Liu et al., 2024) and checked by its authors. CC BY 4.0.
 

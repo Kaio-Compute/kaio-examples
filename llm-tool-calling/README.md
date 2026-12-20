@@ -9,7 +9,7 @@ Language-model fine-tuning on Kaio: Qwen4-35B-A3B, a mixture-of-experts model, t
 | **Predicts** | The calls that answer it, each a function name and its arguments, in Qwen4's own call format |
 | **Metric** | Exact match, higher is better: the same functions and arguments as the true calls, in any order |
 | **Data** | [xLAM function calling 60k](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k): 60,000 requests across 3,673 APIs, split at random; each model answers a fixed 1,000 of test's 3,000 |
-| **Models** | Qwen4-35B-A3B, 35B parameters with 3B active per token, from Unsloth's 4-bit GGUF: as released, and with LoRA adapters (14M parameters) |
+| **Models** | Qwen4-35B-A3B, 35B parameters with 3B active per token, from Unsloth's 4-bit GGUF: as released, and with LoRA adapters (14M parameters). Adapters: [kaio-compute/qwen4-35b-a3b-tool-calling-lora](https://huggingface.co/kaio-compute/qwen4-35b-a3b-tool-calling-lora) |
 | **Compute** | One L40S GPU on Kaio, picked by a speed test against a T4: $14.66 for the whole study |
 
 ## Findings
@@ -183,6 +183,10 @@ The model fits a 16 GB T4 with 64 GB of RAM, as [Unsloth's guide](https://unslot
 - **So the L40S:** it holds the whole model, trains 5 times faster and answers 6 times faster, so the run costs less than a third as much.
 - **The T4 still works:** its 10-step run trained and answered correctly, just slowly. It suits training alone, or a few answers.
 - **The full run on the L40S** took 5.0 hours and $11.88, under the projection: training stopped early, at step 350 of 559.
+
+**On Kaio's dashboard:** the full run and the two speed-test runs, each with its machine, time, cost and GPU charts.
+
+<img alt="Kaio's Jobs Dashboard for the tool-calling project: the full run on the L40S, 4 h 59 min and $11.88, then the L40S and T4 speed-test runs" src="https://github.com/Kaio-Compute/kaio-examples/raw/dev/llm-tool-calling/figures/dashboard-jobs.png" width="640">
 
 ## Conclusion
 

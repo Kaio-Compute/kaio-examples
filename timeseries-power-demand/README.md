@@ -232,7 +232,7 @@ In the first run fine-tuned Chronos-2 beat the LSTMs. Amazon's [Chronos-2 paper]
 **4. Areas together, which Chronos-2 offered and the run didn't use. Likely the biggest part.**
 - Chronos-2's group attention shares information "across multiple time series within a group", but here each area was forecast alone. S7 shares across all 49.
 - S7's lead is biggest on the hardest quarter of days, when demand moved most from the day before: 0.658, against 0.725 for Chronos-2 and 0.772 for S1. Our reading: on those days other areas' last days carry what an area's own history doesn't, such as weather moving across neighbouring grids. On the calmest quarter Chronos-2 is still best (0.228, S7 0.245).
-- Not isolated: S7 also differs in its day tokens and its scaling.
+- Not isolated: S7 also differs in its day tokens, its scaling and a learned embedding per area. The LSTMs never know which area they forecast, though the same 49 areas are in train, val and test, so they could have had one too.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kaio-Compute/kaio-examples/raw/dev/timeseries-power-demand/figures/hard_days-dark.png">
