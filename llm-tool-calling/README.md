@@ -9,7 +9,7 @@ Language-model fine-tuning on Kaio: Qwen4-35B-A3B, a mixture-of-experts model, t
 | **Predicts** | The calls that answer it, each a function name and its arguments, in Qwen4's own call format |
 | **Metric** | Exact match, higher is better: the same functions and arguments as the true calls, in any order |
 | **Data** | [xLAM function calling 60k](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k): 60,000 requests across 3,673 APIs, split at random; each model answers a fixed 1,000 of test's 3,000 |
-| **Models** | Qwen4-35B-A3B, 35B parameters with 3B active per token, from Unsloth's 4-bit GGUF: as released, and with LoRA adapters (14M parameters) |
+| **Models** | Qwen4-35B-A3B, 35B parameters with 3B active per token, from Unsloth's 4-bit GGUF: as released, and with LoRA adapters (14M parameters). Adapters: [kaio-compute/qwen4-35b-a3b-tool-calling-lora](https://huggingface.co/kaio-compute/qwen4-35b-a3b-tool-calling-lora) |
 | **Compute** | One L40S GPU on Kaio, picked by a speed test against a T4: $14.66 for the whole study |
 
 ## Findings
