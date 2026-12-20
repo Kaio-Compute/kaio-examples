@@ -184,6 +184,10 @@ The model fits a 16 GB T4 with 64 GB of RAM, as [Unsloth's guide](https://unslot
 - **The T4 still works:** its 10-step run trained and answered correctly, just slowly. It suits training alone, or a few answers.
 - **The full run on the L40S** took 5.0 hours and $11.88, under the projection: training stopped early, at step 350 of 559.
 
+**On Kaio's dashboard:** the full run and the two speed-test runs, each with its machine, time, cost and GPU charts.
+
+<img alt="Kaio's Jobs Dashboard for the tool-calling project: the full run on the L40S, 4 h 59 min and $11.88, then the L40S and T4 speed-test runs" src="https://github.com/Kaio-Compute/kaio-examples/raw/dev/llm-tool-calling/figures/dashboard-jobs.png" width="640">
+
 ## Conclusion
 
 - **Fine-tune on your own tools' calls:** 31 minutes of LoRA on one L40S lifted exact match from 0.652 to 0.824, and fixed nearly every format and function error.
